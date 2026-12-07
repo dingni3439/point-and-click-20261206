@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lamplighter's Cottage</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="game" aria-label="The Lamplighter's Cottage, a point and click adventure">
+  <header id="topbar">
+    <h1>The Lamplighter&rsquo;s Cottage</h1>
+    <p id="goal">Light the lamp before dark. Find the matches, fetch the oil, light the wick.</p>
+  </header>
+
+  <div id="stage">
+    <svg id="scene" viewBox="0 0 1280 520" role="img"
+         aria-label="A lighthouse keeper's cottage at dusk: Mara stands by the table, a cupboard on the left, a shelf with an oil can above, and a round window showing the lighthouse">
+      <defs>
+        <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3d6278"/>
+          <stop offset="1" stop-color="#2b4859"/>
+        </linearGradient>
+        <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#274b63"/>
+          <stop offset="1" stop-color="#16303f"/>
+        </linearGradient>
+        <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffcf6e" stop-opacity="0.9"/>
+          <stop offset="0.55" stop-color="#f6b73c" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#f6b73c" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#1d303c" flood-opacity="0.35"/>
+        </filter>
+        <clipPath id="windowClip">
+          <circle cx="1100" cy="140" r="80"/>
+        </clipPath>
+      </defs>
+
+      <!-- wall and floor -->
+      <rect id="wall" x="0" y="0" width="1280" height="520" fill="url(#wallGrad)"/>
+      <rect id="floor" x="0" y="420" width="1280" height="100" fill="#7a5a38"/>
+      <g id="floorboards" stroke="#6b4c2e" stroke-width="2">
+        <line x1="0" y1="445" x2="1280" y2="445"/>
+        <line x1="0" y1="470" x2="1280" y2="470"/>
+        <line x1="0" y1="495" x2="1280" y2="495"/>
+      </g>
+      <rect id="baseboard" x="0" y="408" width="1280" height="14" fill="#5e4630"/>
+
+      <!-- round window: the focal point -->
+      <g id="window-round" filter="url(#soft)">
+        <circle cx="1100" cy="140" r="92" fill="#f3e6c8" stroke="#2b2620" stroke-width="3"/>
+        <circle cx="1100" cy="140" r="80" fill="url(#seaGrad)"/>
+        <g clip-path="url(#windowClip)">
+          <g id="stars" fill="#f3e6c8">
+            <circle cx="1050" cy="95" r="2.5"/><circle cx="1085" cy="80" r="2"/>
+            <circle cx="1145" cy="90" r="2.5"/><circle cx="1165" cy="120" r="2"/>
+            <circle cx="1040" cy="130" r="2"/>
+          </g>
+          <circle id="moon" cx="1135" cy="105" r="15" fill="#f3e6c8"/>
+          <path id="sea" d="M 1024 186 Q 1100 174 1176 186 L 1176 220 L 1024 220 Z" fill="#1d3a4d"/>
+          <g id="lighthouse">
+            <path d="M 1058 220 L 1063 168 L 1077 168 L 1082 220 Z" fill="#f3e6c8" stroke="#2b2620" stroke-width="2"/>
+            <rect x="1059" y="156" width="42" height="14" fill="#f3e6c8" stroke="#2b2620" stroke-width="2"/>
+            <circle cx="1080" cy="150" r="5" fill="#ffcf6e" stroke="#2b2620" stroke-width="1.5"/>
+          </g>
+          <polygon id="beam" points="1080,152 1176,124 1176,182" fill="#ffcf6e" opacity="0.12"/>
+        </g>
+        <circle cx="1100" cy="140" r="80" fill="none" stroke="#2b2620" stroke-width="3"/>
+      </g>
+
+      <!-- wall dressing -->
+      <g id="picture-frame" filter="url(#soft)">
+        <rect x="330" y="105" width="96" height="76" fill="#f3e6c8" stroke="#2b2620" stroke-width="2.5"/>
+        <rect x="340" y="115" width="76" height="56" fill="#274b63"/>
+        <path d="M 372 171 L 375 138 L 381 138 L 384 171 Z" fill="#16303f"/>
+        <circle cx="398" cy="128" r="6" fill="#f3e6c8"/>
+      </g>
+      <g id="clock" filter="url(#soft)">
+        <circle cx="700" cy="110" r="30" fill="#f3e6c8" stroke="#2b2620" stroke-width="2.5"/>
+        <line x1="700" y1="110" x2="700" y2="92" stroke="#2b2620" stroke-width="3"/>
+        <line x1="700" y1="110" x2="714" y2="116" stroke="#2b2620" stroke-width="3"/>
+        <circle cx="700" cy="110" r="3" fill="#2b2620"/>
+      </g>
+      <g id="herbs" stroke="#7d9b6a" stroke-width="2" fill="none">
+        <line x1="300" y1="120" x2="300" y2="170"/>
+        <path d="M 300 150 Q 288 158 292 170 M 300 150 Q 312 158 308 170" stroke="#7d9b6a"/>
+      </g>
+
+      <!-- rug and cat -->
+      <g id="rug">
+        <ellipse cx="620" cy="474" rx="215" ry="26" fill="#a34d2e" stroke="#2b2620" stroke-width="2"/>
+        <ellipse cx="620" cy="474" rx="172" ry="19" fill="#c98a4b"/>
+        <ellipse cx="620" cy="474" rx="128" ry="12" fill="#a34d2e"/>
+      </g>
+      <g id="cat" filter="url(#soft)">
+        <ellipse cx="585" cy="466" rx="34" ry="14" fill="#3a4a55" stroke="#2b2620" stroke-width="2"/>
+        <circle cx="612" cy="460" r="11" fill="#3a4a55" stroke="#2b2620" stroke-width="2"/>
+        <path d="M 606 451 L 609 444 L 613 451 Z" fill="#3a4a55" stroke="#2b2620" stroke-width="1.5"/>
+        <path d="M 552 470 Q 536 462 542 448" fill="none" stroke="#3a4a55" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- cupboard: hotspot 1 -->
+      <g id="hotspot-cupboard" class="hotspot" data-hotspot="cupboard" tabindex="0" role="button"
+         aria-label="The cupboard. Press 1 or Enter to open it.">
+        <rect class="hit" x="70" y="130" width="230" height="350" fill="transparent"/>
+        <g filter="url(#soft)">
+          <rect x="90" y="150" width="190" height="320" fill="#6e4a2c" stroke="#2b2620" stroke-width="2.5"/>
+          <rect x="90" y="150" width="190" height="18" fill="#5e3d22" stroke="#2b2620" stroke-width="2"/>
+          <rect id="cupboard-drawer" x="104" y="182" width="162" height="42" fill="#8a6136" stroke="#2b2620" stroke-width="2"/>
+          <circle cx="185" cy="203" r="6" fill="#c9973f" stroke="#2b2620" stroke-width="2"/>
+          <g id="cupboard-matches" opacity="0">
+            <rect x="130" y="196" width="46" height="16" fill="#b4552d" stroke="#2b2620" stroke-width="1.5"/>
+            <rect x="130" y="196" width="10" height="16" fill="#f3e6c8" stroke="#2b2620" stroke-width="1"/>
+          </g>
+          <line x1="185" y1="240" x2="185" y2="460" stroke="#2b2620" stroke-width="2"/>
+          <rect x="104" y="252" width="72" height="196" fill="#7d5530" stroke="#2b2620" stroke-width="2"/>
+          <rect x="194" y="252" width="72" height="196" fill="#7d5530" stroke="#2b2620" stroke-width="2"/>
+          <circle cx="170" cy="352" r="5" fill="#c9973f" stroke="#2b2620" stroke-width="2"/>
+          <circle cx="200" cy="352" r="5" fill="#c9973f" stroke="#2b2620" stroke-width="2"/>
+        </g>
+        <text class="hotspot-label" x="185" y="120" text-anchor="middle">The cupboard</text>
+        <path class="sparkle" d="M 185 138 l 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#ffcf6e"/>
+      </g>
+
+      <!-- shelf with the oil can: hotspot 2 -->
+      <g id="shelf" filter="url(#soft)">
+        <rect x="800" y="130" width="200" height="14" fill="#6e4a2c" stroke="#2b2620" stroke-width="2"/>
+        <rect x="895" y="96" width="48" height="34" fill="#7d9b6a" stroke="#2b2620" stroke-width="2"/>
+        <rect x="895" y="88" width="48" height="10" fill="#5e7d4f" stroke="#2b2620" stroke-width="2"/>
+        <g>
+          <rect x="955" y="102" width="42" height="28" fill="#b4552d" stroke="#2b2620" stroke-width="2"/>
+          <rect x="955" y="94" width="42" height="10" fill="#f3e6c8" stroke="#2b2620" stroke-width="2"/>
+        </g>
+      </g>
+      <g id="hotspot-oilcan" class="hotspot" data-hotspot="oilcan" tabindex="0" role="button"
+         aria-label="The oil can. Press 2 or Enter to take it.">
+        <rect class="hit" x="800" y="50" width="120" height="100" fill="transparent"/>
+        <g id="oilcan-art" filter="url(#soft)">
+          <rect x="822" y="96" width="48" height="34" fill="#c9973f" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M 870 102 L 900 74 L 905 79 L 876 108 Z" fill="#c9973f" stroke="#2b2620" stroke-width="2"/>
+          <path d="M 822 106 Q 804 106 804 118 L 804 124" fill="none" stroke="#2b2620" stroke-width="3"/>
+          <rect x="838" y="88" width="20" height="10" fill="#a87c2e" stroke="#2b2620" stroke-width="2"/>
+          <circle cx="846" cy="112" r="5" fill="#a87c2e" stroke="#2b2620" stroke-width="1.5"/>
+        </g>
+        <text class="hotspot-label" x="850" y="42" text-anchor="middle">The oil can</text>
+        <path class="sparkle" d="M 850 56 l 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#ffcf6e"/>
+      </g>
+
+      <!-- Mara, the keeper: the character -->
+      <g id="character-mara" class="hotspot" data-hotspot="mara" tabindex="0" role="button"
+         aria-label="Mara, the lighthouse keeper. Press 4 or Enter to talk to her." filter="url(#soft)">
+        <rect class="hit" x="380" y="270" width="120" height="210" fill="transparent"/>
+        <g id="mara-body">
+          <path d="M 420 340 L 470 340 L 486 462 L 404 462 Z" fill="#b4552d" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M 428 352 L 462 352 L 470 462 L 420 462 Z" fill="#f3e6c8" stroke="#2b2620" stroke-width="2"/>
+          <path d="M 416 338 Q 445 322 474 338 L 470 352 Q 445 340 420 352 Z" fill="#7d9b6a" stroke="#2b2620" stroke-width="2"/>
+          <rect x="412" y="352" width="12" height="52" rx="6" fill="#b4552d" stroke="#2b2620" stroke-width="2"/>
+          <rect x="466" y="352" width="12" height="52" rx="6" fill="#b4552d" stroke="#2b2620" stroke-width="2"/>
+          <circle cx="445" cy="306" r="24" fill="#f0c9a0" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M 421 302 Q 423 276 445 274 Q 467 276 469 302 Q 458 288 445 288 Q 432 288 421 302 Z" fill="#4a3226"/>
+          <circle cx="445" cy="272" r="9" fill="#4a3226" stroke="#2b2620" stroke-width="2"/>
+          <circle cx="437" cy="306" r="2.5" fill="#2b2620"/>
+          <circle cx="453" cy="306" r="2.5" fill="#2b2620"/>
+          <path d="M 439 316 Q 445 320 451 316" fill="none" stroke="#2b2620" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="432" cy="314" r="4" fill="#e8a07a" opacity="0.7"/>
+          <circle cx="458" cy="314" r="4" fill="#e8a07a" opacity="0.7"/>
+          <rect x="420" y="462" width="18" height="10" rx="4" fill="#4a3226" stroke="#2b2620" stroke-width="2"/>
+          <rect x="452" y="462" width="18" height="10" rx="4" fill="#4a3226" stroke="#2b2620" stroke-width="2"/>
+        </g>
+        <text class="hotspot-label" x="445" y="262" text-anchor="middle">Mara, the keeper</text>
+        <path class="sparkle" d="M 445 276 l 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#ffcf6e"/>
+      </g>
+
+      <!-- table with the lamp: hotspot 3 -->
+      <g id="table" filter="url(#soft)">
+        <rect x="760" y="360" width="300" height="18" fill="#7a5a38" stroke="#2b2620" stroke-width="2.5"/>
+        <rect x="776" y="378" width="16" height="92" fill="#6b4c2e" stroke="#2b2620" stroke-width="2"/>
+        <rect x="1028" y="378" width="16" height="92" fill="#6b4c2e" stroke="#2b2620" stroke-width="2"/>
+        <rect x="790" y="330" width="52" height="30" fill="#b4552d" stroke="#2b2620" stroke-width="2"/>
+        <rect x="790" y="322" width="52" height="10" fill="#f3e6c8" stroke="#2b2620" stroke-width="2"/>
+        <rect x="990" y="336" width="30" height="24" fill="#7d9b6a" stroke="#2b2620" stroke-width="2"/>
+      </g>
+      <g id="hotspot-lamp" class="hotspot" data-hotspot="lamp" tabindex="0" role="button"
+         aria-label="The lamp. Press 3 or Enter to use it.">
+        <rect class="hit" x="860" y="240" width="130" height="130" fill="transparent"/>
+        <circle id="lamp-glow" cx="925" cy="310" r="150" fill="url(#lampGlow)" opacity="0"/>
+        <g filter="url(#soft)">
+          <ellipse cx="925" cy="358" rx="30" ry="8" fill="#a87c2e" stroke="#2b2620" stroke-width="2.5"/>
+          <rect x="919" y="312" width="12" height="46" fill="#c9973f" stroke="#2b2620" stroke-width="2"/>
+          <path id="lamp-chimney" d="M 908 312 L 914 282 L 936 282 L 942 312 Z" fill="#f3e6c8" stroke="#2b2620" stroke-width="2" opacity="0.9"/>
+          <path id="lamp-flame" d="M 925 300 Q 916 288 925 274 Q 934 288 925 300 Z" fill="#ffcf6e" stroke="#e8960c" stroke-width="1.5" opacity="0"/>
+        </g>
+        <text class="hotspot-label" x="925" y="232" text-anchor="middle">The lamp</text>
+        <path class="sparkle" d="M 925 246 l 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#ffcf6e"/>
+      </g>
+
+      <!-- dust motes: the room is alive -->
+      <g id="motes" fill="#f3e6c8">
+        <circle cx="240" cy="90" r="2.5" opacity="0.5"/>
+        <circle cx="520" cy="140" r="2" opacity="0.45"/>
+        <circle cx="660" cy="220" r="2.5" opacity="0.5"/>
+        <circle cx="780" cy="90" r="2" opacity="0.4"/>
+        <circle cx="1160" cy="300" r="2.5" opacity="0.45"/>
+        <circle cx="120" cy="300" r="2" opacity="0.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="dialogue" aria-live="polite">
+    <span id="speaker">Mara</span>
+    <p id="line">Evening, traveller. The lamp&rsquo;s gone out, and the light must shine tonight.</p>
+  </div>
+
+  <div id="inventory" aria-label="Inventory">
+    <span id="inventory-title">Satchel</span>
+    <button id="slot-matches" class="slot" data-item="matches" aria-label="Inventory slot: matches">
+      <span class="slot-empty">empty</span>
+    </button>
+    <button id="slot-oil" class="slot" data-item="oil" aria-label="Inventory slot: oil can">
+      <span class="slot-empty">empty</span>
+    </button>
+    <span id="inventory-hint">Click a hotspot, or press 1&ndash;4. Click an object in your satchel to look at it.</span>
+  </div>
+
+  <div id="banner" hidden>
+    <p id="banner-text">The lamp is lit &mdash; the light is on its way home.</p>
+    <button id="again">Play again</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <script type="module" src="./src/main.js"></script>
+</main>
+</body>
+</html>
